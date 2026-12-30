@@ -54,9 +54,15 @@ python tools/voice/make_voices.py C:\path\to\models C01_1
 
 ## Deploy
 
-The site is static, needs no server and has no API keys. On Vercel, import the repository and keep the detected settings (Vite, `npm run build`, output `dist`); every push to `main` then publishes a new version.
+Live at https://cinnamon-and-crowns.vercel.app
 
-Any other static host works too: build with `npm run build` and upload `dist/`. Paths are relative, so a subfolder is fine.
+The site is static, needs no server and has no API keys. Publish the current folder with:
+
+```powershell
+npx.cmd vercel deploy --prod
+```
+
+To publish on every push instead, install [Vercel's GitHub app](https://github.com/apps/vercel) for this repository and run `npx.cmd vercel git connect`. Any other static host works too: build with `npm run build` and upload `dist/`.
 
 ## Project layout
 
