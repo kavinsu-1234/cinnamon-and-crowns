@@ -1,0 +1,627 @@
+{
+  "conceptArt": [
+    {
+      "path": "resources/images/a_high_detail_concept_art_character_and_environmen.png",
+      "bytes": 2944960
+    },
+    {
+      "path": "resources/images/a_wide_cinematic_high_detail_game_asset_collage (1).png",
+      "bytes": 3275585
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (10).jpeg",
+      "bytes": 858502
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (11).jpeg",
+      "bytes": 780281
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (12).jpeg",
+      "bytes": 814471
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (13).jpeg",
+      "bytes": 888244
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (14).jpeg",
+      "bytes": 833338
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (15).jpeg",
+      "bytes": 801770
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (16).jpeg",
+      "bytes": 753369
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (17).jpeg",
+      "bytes": 771050
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (5).jpeg",
+      "bytes": 752480
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (6).jpeg",
+      "bytes": 1008255
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (7).jpeg",
+      "bytes": 982705
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (8).jpeg",
+      "bytes": 1140386
+    },
+    {
+      "path": "resources/images/Gemini_Generated_Image (9).jpeg",
+      "bytes": 991423
+    }
+  ],
+  "suppliedModels": [],
+  "voice": {
+    "TR_001": {
+      "si": "audio/voice/si/TR_001.ogg",
+      "en": "audio/voice/en/TR_001.ogg"
+    },
+    "TR_002": {
+      "si": "audio/voice/si/TR_002.ogg",
+      "en": "audio/voice/en/TR_002.ogg"
+    },
+    "TR_003": {
+      "si": "audio/voice/si/TR_003.ogg",
+      "en": "audio/voice/en/TR_003.ogg"
+    },
+    "TR_004": {
+      "si": "audio/voice/si/TR_004.ogg",
+      "en": "audio/voice/en/TR_004.ogg"
+    },
+    "TR_005": {
+      "si": "audio/voice/si/TR_005.ogg",
+      "en": "audio/voice/en/TR_005.ogg"
+    },
+    "TR_006": {
+      "si": "audio/voice/si/TR_006.ogg",
+      "en": "audio/voice/en/TR_006.ogg"
+    },
+    "OP_001": {
+      "si": "audio/voice/si/OP_001.ogg",
+      "en": "audio/voice/en/OP_001.ogg"
+    },
+    "OP_002": {
+      "si": "audio/voice/si/OP_002.ogg",
+      "en": "audio/voice/en/OP_002.ogg"
+    },
+    "OP_003": {
+      "si": "audio/voice/si/OP_003.ogg",
+      "en": "audio/voice/en/OP_003.ogg"
+    },
+    "OP_004": {
+      "si": "audio/voice/si/OP_004.ogg",
+      "en": "audio/voice/en/OP_004.ogg"
+    },
+    "OP_005": {
+      "si": "audio/voice/si/OP_005.ogg",
+      "en": "audio/voice/en/OP_005.ogg"
+    },
+    "OP_006": {
+      "si": "audio/voice/si/OP_006.ogg",
+      "en": "audio/voice/en/OP_006.ogg"
+    },
+    "NPC_001": {
+      "si": "audio/voice/si/NPC_001.ogg",
+      "en": "audio/voice/en/NPC_001.ogg"
+    },
+    "NPC_002": {
+      "si": "audio/voice/si/NPC_002.ogg",
+      "en": "audio/voice/en/NPC_002.ogg"
+    },
+    "NPC_003": {
+      "si": "audio/voice/si/NPC_003.ogg",
+      "en": "audio/voice/en/NPC_003.ogg"
+    },
+    "NPC_004": {
+      "si": "audio/voice/si/NPC_004.ogg",
+      "en": "audio/voice/en/NPC_004.ogg"
+    },
+    "NPC_005": {
+      "si": "audio/voice/si/NPC_005.ogg",
+      "en": "audio/voice/en/NPC_005.ogg"
+    },
+    "NPC_006": {
+      "si": "audio/voice/si/NPC_006.ogg",
+      "en": "audio/voice/en/NPC_006.ogg"
+    },
+    "NPC_007": {
+      "si": "audio/voice/si/NPC_007.ogg",
+      "en": "audio/voice/en/NPC_007.ogg"
+    },
+    "NPC_008": {
+      "si": "audio/voice/si/NPC_008.ogg",
+      "en": "audio/voice/en/NPC_008.ogg"
+    },
+    "NPC_009": {
+      "si": "audio/voice/si/NPC_009.ogg",
+      "en": "audio/voice/en/NPC_009.ogg"
+    },
+    "NPC_010": {
+      "si": "audio/voice/si/NPC_010.ogg",
+      "en": "audio/voice/en/NPC_010.ogg"
+    },
+    "NPC_011": {
+      "si": "audio/voice/si/NPC_011.ogg",
+      "en": "audio/voice/en/NPC_011.ogg"
+    },
+    "NPC_012": {
+      "si": "audio/voice/si/NPC_012.ogg",
+      "en": "audio/voice/en/NPC_012.ogg"
+    },
+    "HIST_1521": {
+      "si": "audio/voice/si/HIST_1521.ogg",
+      "en": "audio/voice/en/HIST_1521.ogg"
+    },
+    "HIST_1594": {
+      "si": "audio/voice/si/HIST_1594.ogg",
+      "en": "audio/voice/en/HIST_1594.ogg"
+    },
+    "HIST_1619": {
+      "si": "audio/voice/si/HIST_1619.ogg",
+      "en": "audio/voice/en/HIST_1619.ogg"
+    },
+    "HIST_1630": {
+      "si": "audio/voice/si/HIST_1630.ogg",
+      "en": "audio/voice/en/HIST_1630.ogg"
+    },
+    "HIST_1638": {
+      "si": "audio/voice/si/HIST_1638.ogg",
+      "en": "audio/voice/en/HIST_1638.ogg"
+    },
+    "HIST_1656_58": {
+      "si": "audio/voice/si/HIST_1656_58.ogg",
+      "en": "audio/voice/en/HIST_1656_58.ogg"
+    },
+    "C01_1": {
+      "si": "audio/voice/si/C01_1.ogg",
+      "en": "audio/voice/en/C01_1.ogg"
+    },
+    "C01_2": {
+      "si": "audio/voice/si/C01_2.ogg",
+      "en": "audio/voice/en/C01_2.ogg"
+    },
+    "C01_3": {
+      "si": "audio/voice/si/C01_3.ogg",
+      "en": "audio/voice/en/C01_3.ogg"
+    },
+    "C01_4": {
+      "si": "audio/voice/si/C01_4.ogg",
+      "en": "audio/voice/en/C01_4.ogg"
+    },
+    "C01_5": {
+      "si": "audio/voice/si/C01_5.ogg",
+      "en": "audio/voice/en/C01_5.ogg"
+    },
+    "C01_6": {
+      "si": "audio/voice/si/C01_6.ogg",
+      "en": "audio/voice/en/C01_6.ogg"
+    },
+    "C18_1": {
+      "si": "audio/voice/si/C18_1.ogg",
+      "en": "audio/voice/en/C18_1.ogg"
+    },
+    "C18_2": {
+      "si": "audio/voice/si/C18_2.ogg",
+      "en": "audio/voice/en/C18_2.ogg"
+    },
+    "C18_3": {
+      "si": "audio/voice/si/C18_3.ogg",
+      "en": "audio/voice/en/C18_3.ogg"
+    },
+    "C18_4": {
+      "si": "audio/voice/si/C18_4.ogg",
+      "en": "audio/voice/en/C18_4.ogg"
+    },
+    "C18_5": {
+      "si": "audio/voice/si/C18_5.ogg",
+      "en": "audio/voice/en/C18_5.ogg"
+    },
+    "C21_1": {
+      "si": "audio/voice/si/C21_1.ogg",
+      "en": "audio/voice/en/C21_1.ogg"
+    },
+    "C21_2": {
+      "si": "audio/voice/si/C21_2.ogg",
+      "en": "audio/voice/en/C21_2.ogg"
+    },
+    "C21_3": {
+      "si": "audio/voice/si/C21_3.ogg",
+      "en": "audio/voice/en/C21_3.ogg"
+    },
+    "C21_4": {
+      "si": "audio/voice/si/C21_4.ogg",
+      "en": "audio/voice/en/C21_4.ogg"
+    },
+    "C21_5": {
+      "si": "audio/voice/si/C21_5.ogg",
+      "en": "audio/voice/en/C21_5.ogg"
+    },
+    "C45_1": {
+      "si": "audio/voice/si/C45_1.ogg",
+      "en": "audio/voice/en/C45_1.ogg"
+    },
+    "C45_2": {
+      "si": "audio/voice/si/C45_2.ogg",
+      "en": "audio/voice/en/C45_2.ogg"
+    },
+    "C45_3": {
+      "si": "audio/voice/si/C45_3.ogg",
+      "en": "audio/voice/en/C45_3.ogg"
+    },
+    "C45_4": {
+      "si": "audio/voice/si/C45_4.ogg",
+      "en": "audio/voice/en/C45_4.ogg"
+    },
+    "C45_5": {
+      "si": "audio/voice/si/C45_5.ogg",
+      "en": "audio/voice/en/C45_5.ogg"
+    },
+    "C62_0": {
+      "si": "audio/voice/si/C62_0.ogg",
+      "en": "audio/voice/en/C62_0.ogg"
+    },
+    "C62_1": {
+      "si": "audio/voice/si/C62_1.ogg",
+      "en": "audio/voice/en/C62_1.ogg"
+    },
+    "C62_2": {
+      "si": "audio/voice/si/C62_2.ogg",
+      "en": "audio/voice/en/C62_2.ogg"
+    },
+    "C62_3": {
+      "si": "audio/voice/si/C62_3.ogg",
+      "en": "audio/voice/en/C62_3.ogg"
+    },
+    "C62_4": {
+      "si": "audio/voice/si/C62_4.ogg",
+      "en": "audio/voice/en/C62_4.ogg"
+    },
+    "C62_5": {
+      "si": "audio/voice/si/C62_5.ogg",
+      "en": "audio/voice/en/C62_5.ogg"
+    },
+    "C65_0": {
+      "si": "audio/voice/si/C65_0.ogg",
+      "en": "audio/voice/en/C65_0.ogg"
+    },
+    "C65_1": {
+      "si": "audio/voice/si/C65_1.ogg",
+      "en": "audio/voice/en/C65_1.ogg"
+    },
+    "C65_2": {
+      "si": "audio/voice/si/C65_2.ogg",
+      "en": "audio/voice/en/C65_2.ogg"
+    },
+    "C65_3": {
+      "si": "audio/voice/si/C65_3.ogg",
+      "en": "audio/voice/en/C65_3.ogg"
+    },
+    "C65_4": {
+      "si": "audio/voice/si/C65_4.ogg",
+      "en": "audio/voice/en/C65_4.ogg"
+    },
+    "C80_0": {
+      "si": "audio/voice/si/C80_0.ogg",
+      "en": "audio/voice/en/C80_0.ogg"
+    },
+    "C80_1": {
+      "si": "audio/voice/si/C80_1.ogg",
+      "en": "audio/voice/en/C80_1.ogg"
+    },
+    "C80_2": {
+      "si": "audio/voice/si/C80_2.ogg",
+      "en": "audio/voice/en/C80_2.ogg"
+    },
+    "C80_3": {
+      "si": "audio/voice/si/C80_3.ogg",
+      "en": "audio/voice/en/C80_3.ogg"
+    },
+    "C80_4": {
+      "si": "audio/voice/si/C80_4.ogg",
+      "en": "audio/voice/en/C80_4.ogg"
+    },
+    "C80_5": {
+      "si": "audio/voice/si/C80_5.ogg",
+      "en": "audio/voice/en/C80_5.ogg"
+    },
+    "C91_0": {
+      "si": "audio/voice/si/C91_0.ogg",
+      "en": "audio/voice/en/C91_0.ogg"
+    },
+    "C91_1": {
+      "si": "audio/voice/si/C91_1.ogg",
+      "en": "audio/voice/en/C91_1.ogg"
+    },
+    "C91_2": {
+      "si": "audio/voice/si/C91_2.ogg",
+      "en": "audio/voice/en/C91_2.ogg"
+    },
+    "C91_3": {
+      "si": "audio/voice/si/C91_3.ogg",
+      "en": "audio/voice/en/C91_3.ogg"
+    },
+    "C91_4": {
+      "si": "audio/voice/si/C91_4.ogg",
+      "en": "audio/voice/en/C91_4.ogg"
+    },
+    "C93_0": {
+      "si": "audio/voice/si/C93_0.ogg",
+      "en": "audio/voice/en/C93_0.ogg"
+    },
+    "C93_1": {
+      "si": "audio/voice/si/C93_1.ogg",
+      "en": "audio/voice/en/C93_1.ogg"
+    },
+    "C93_2": {
+      "si": "audio/voice/si/C93_2.ogg",
+      "en": "audio/voice/en/C93_2.ogg"
+    },
+    "C93_3": {
+      "si": "audio/voice/si/C93_3.ogg",
+      "en": "audio/voice/en/C93_3.ogg"
+    },
+    "C93_4": {
+      "si": "audio/voice/si/C93_4.ogg",
+      "en": "audio/voice/en/C93_4.ogg"
+    },
+    "C94_1": {
+      "si": "audio/voice/si/C94_1.ogg",
+      "en": "audio/voice/en/C94_1.ogg"
+    },
+    "C94_2": {
+      "si": "audio/voice/si/C94_2.ogg",
+      "en": "audio/voice/en/C94_2.ogg"
+    },
+    "C94_3": {
+      "si": "audio/voice/si/C94_3.ogg",
+      "en": "audio/voice/en/C94_3.ogg"
+    },
+    "C94_4": {
+      "si": "audio/voice/si/C94_4.ogg",
+      "en": "audio/voice/en/C94_4.ogg"
+    },
+    "C97_0": {
+      "si": "audio/voice/si/C97_0.ogg",
+      "en": "audio/voice/en/C97_0.ogg"
+    },
+    "C97_1": {
+      "si": "audio/voice/si/C97_1.ogg",
+      "en": "audio/voice/en/C97_1.ogg"
+    },
+    "C97_2": {
+      "si": "audio/voice/si/C97_2.ogg",
+      "en": "audio/voice/en/C97_2.ogg"
+    },
+    "C97_3": {
+      "si": "audio/voice/si/C97_3.ogg",
+      "en": "audio/voice/en/C97_3.ogg"
+    },
+    "C97_4": {
+      "si": "audio/voice/si/C97_4.ogg",
+      "en": "audio/voice/en/C97_4.ogg"
+    },
+    "C17_0": {
+      "si": "audio/voice/si/C17_0.ogg",
+      "en": "audio/voice/en/C17_0.ogg"
+    },
+    "C17_1": {
+      "si": "audio/voice/si/C17_1.ogg",
+      "en": "audio/voice/en/C17_1.ogg"
+    },
+    "C17_2": {
+      "si": "audio/voice/si/C17_2.ogg",
+      "en": "audio/voice/en/C17_2.ogg"
+    },
+    "C17_3": {
+      "si": "audio/voice/si/C17_3.ogg",
+      "en": "audio/voice/en/C17_3.ogg"
+    },
+    "C17_4": {
+      "si": "audio/voice/si/C17_4.ogg",
+      "en": "audio/voice/en/C17_4.ogg"
+    },
+    "C19_1": {
+      "si": "audio/voice/si/C19_1.ogg",
+      "en": "audio/voice/en/C19_1.ogg"
+    },
+    "C19_2": {
+      "si": "audio/voice/si/C19_2.ogg",
+      "en": "audio/voice/en/C19_2.ogg"
+    },
+    "C19_3": {
+      "si": "audio/voice/si/C19_3.ogg",
+      "en": "audio/voice/en/C19_3.ogg"
+    },
+    "C19_4": {
+      "si": "audio/voice/si/C19_4.ogg",
+      "en": "audio/voice/en/C19_4.ogg"
+    },
+    "C19_5": {
+      "si": "audio/voice/si/C19_5.ogg",
+      "en": "audio/voice/en/C19_5.ogg"
+    },
+    "C30_1": {
+      "si": "audio/voice/si/C30_1.ogg",
+      "en": "audio/voice/en/C30_1.ogg"
+    },
+    "C30_2": {
+      "si": "audio/voice/si/C30_2.ogg",
+      "en": "audio/voice/en/C30_2.ogg"
+    },
+    "C30_3": {
+      "si": "audio/voice/si/C30_3.ogg",
+      "en": "audio/voice/en/C30_3.ogg"
+    },
+    "C30_4": {
+      "si": "audio/voice/si/C30_4.ogg",
+      "en": "audio/voice/en/C30_4.ogg"
+    },
+    "C38_0": {
+      "si": "audio/voice/si/C38_0.ogg",
+      "en": "audio/voice/en/C38_0.ogg"
+    },
+    "C38_1": {
+      "si": "audio/voice/si/C38_1.ogg",
+      "en": "audio/voice/en/C38_1.ogg"
+    },
+    "C38_2": {
+      "si": "audio/voice/si/C38_2.ogg",
+      "en": "audio/voice/en/C38_2.ogg"
+    },
+    "C38_3": {
+      "si": "audio/voice/si/C38_3.ogg",
+      "en": "audio/voice/en/C38_3.ogg"
+    },
+    "C39_0": {
+      "si": "audio/voice/si/C39_0.ogg",
+      "en": "audio/voice/en/C39_0.ogg"
+    },
+    "C39_1": {
+      "si": "audio/voice/si/C39_1.ogg",
+      "en": "audio/voice/en/C39_1.ogg"
+    },
+    "C39_2": {
+      "si": "audio/voice/si/C39_2.ogg",
+      "en": "audio/voice/en/C39_2.ogg"
+    },
+    "C39_3": {
+      "si": "audio/voice/si/C39_3.ogg",
+      "en": "audio/voice/en/C39_3.ogg"
+    },
+    "C39_4": {
+      "si": "audio/voice/si/C39_4.ogg",
+      "en": "audio/voice/en/C39_4.ogg"
+    },
+    "C39_5": {
+      "si": "audio/voice/si/C39_5.ogg",
+      "en": "audio/voice/en/C39_5.ogg"
+    },
+    "C40_0": {
+      "si": "audio/voice/si/C40_0.ogg",
+      "en": "audio/voice/en/C40_0.ogg"
+    },
+    "C40_1": {
+      "si": "audio/voice/si/C40_1.ogg",
+      "en": "audio/voice/en/C40_1.ogg"
+    },
+    "C40_2": {
+      "si": "audio/voice/si/C40_2.ogg",
+      "en": "audio/voice/en/C40_2.ogg"
+    },
+    "C40_3": {
+      "si": "audio/voice/si/C40_3.ogg",
+      "en": "audio/voice/en/C40_3.ogg"
+    },
+    "C40_4": {
+      "si": "audio/voice/si/C40_4.ogg",
+      "en": "audio/voice/en/C40_4.ogg"
+    },
+    "C41_0": {
+      "si": "audio/voice/si/C41_0.ogg",
+      "en": "audio/voice/en/C41_0.ogg"
+    },
+    "C41_1": {
+      "si": "audio/voice/si/C41_1.ogg",
+      "en": "audio/voice/en/C41_1.ogg"
+    },
+    "C41_2": {
+      "si": "audio/voice/si/C41_2.ogg",
+      "en": "audio/voice/en/C41_2.ogg"
+    },
+    "C41_3": {
+      "si": "audio/voice/si/C41_3.ogg",
+      "en": "audio/voice/en/C41_3.ogg"
+    },
+    "C56_0": {
+      "si": "audio/voice/si/C56_0.ogg",
+      "en": "audio/voice/en/C56_0.ogg"
+    },
+    "C56_1": {
+      "si": "audio/voice/si/C56_1.ogg",
+      "en": "audio/voice/en/C56_1.ogg"
+    },
+    "C56_2": {
+      "si": "audio/voice/si/C56_2.ogg",
+      "en": "audio/voice/en/C56_2.ogg"
+    },
+    "C56_3": {
+      "si": "audio/voice/si/C56_3.ogg",
+      "en": "audio/voice/en/C56_3.ogg"
+    },
+    "C58_0": {
+      "si": "audio/voice/si/C58_0.ogg",
+      "en": "audio/voice/en/C58_0.ogg"
+    },
+    "C58_1": {
+      "si": "audio/voice/si/C58_1.ogg",
+      "en": "audio/voice/en/C58_1.ogg"
+    },
+    "C58_2": {
+      "si": "audio/voice/si/C58_2.ogg",
+      "en": "audio/voice/en/C58_2.ogg"
+    },
+    "C58_3": {
+      "si": "audio/voice/si/C58_3.ogg",
+      "en": "audio/voice/en/C58_3.ogg"
+    },
+    "C58_4": {
+      "si": "audio/voice/si/C58_4.ogg",
+      "en": "audio/voice/en/C58_4.ogg"
+    },
+    "S_pot": {
+      "si": "audio/voice/si/S_pot.ogg",
+      "en": "audio/voice/en/S_pot.ogg"
+    },
+    "S_weave": {
+      "si": "audio/voice/si/S_weave.ogg",
+      "en": "audio/voice/en/S_weave.ogg"
+    },
+    "S_jewel": {
+      "si": "audio/voice/si/S_jewel.ogg",
+      "en": "audio/voice/en/S_jewel.ogg"
+    },
+    "S_fish": {
+      "si": "audio/voice/si/S_fish.ogg",
+      "en": "audio/voice/en/S_fish.ogg"
+    },
+    "S_plough": {
+      "si": "audio/voice/si/S_plough.ogg",
+      "en": "audio/voice/en/S_plough.ogg"
+    },
+    "S_drum": {
+      "si": "audio/voice/si/S_drum.ogg",
+      "en": "audio/voice/en/S_drum.ogg"
+    },
+    "S_thanks": {
+      "si": "audio/voice/si/S_thanks.ogg",
+      "en": "audio/voice/en/S_thanks.ogg"
+    },
+    "S_med1": {
+      "si": "audio/voice/si/S_med1.ogg",
+      "en": "audio/voice/en/S_med1.ogg"
+    }
+  },
+  "voiceCoverage": {
+    "lines": 137,
+    "recorded": {
+      "si": 0,
+      "en": 0
+    },
+    "generated": {
+      "si": 137,
+      "en": 137
+    }
+  },
+  "unmatchedAudio": []
+}

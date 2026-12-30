@@ -1,0 +1,212 @@
+{
+  "TR_001": {
+    "speaker": "Narrator",
+    "section": "Trailer",
+    "si": "මේ දිවයිනේ ඉතිහාසය රජවරුන්ගේ නම්වලින් පමණක් ලියැවුණේ නැහැ. එය ලියැවුණේ වෙරළබඩ ගම්මානවල, කුළුබඩු වෙළෙඳපොළවල, කඳුකර මංපෙත්වල සහ යුද්ධ මැද ජීවත් වූ සාමාන්‍ය මිනිසුන්ගේ ජීවිතවලින්.",
+    "en": "The history of this island was not written by kings alone. It was written in coastal villages, spice markets, mountain paths, and in the lives of ordinary people who endured war.",
+    "cue": "Sea wind and distant surf"
+  },
+  "TR_002": {
+    "speaker": "Narrator",
+    "section": "Trailer",
+    "si": "දහසයවන සියවසේදී පෘතුගීසි නැව් මේ දිවයිනේ වෙරළට ළඟා වුණා. වෙළෙඳාමෙන් ඇරඹුණු සම්බන්ධතාවය, කාලයත් සමඟ බලය, ගිවිසුම් සහ යුද්ධ පිළිබඳ අරගලයකට හැරුණා.",
+    "en": "In the sixteenth century, Portuguese ships reached the island's shores. What began in trade grew into a struggle over power, treaties, and war.",
+    "cue": "Ship rigging, gulls, harbour ambience"
+  },
+  "TR_003": {
+    "speaker": "Narrator",
+    "section": "Trailer",
+    "si": "කෝට්ටේ, සීතාවක, කන්ද උඩරට සහ යාපනය—එකිනෙකට වෙනස් රාජධානි. එකිනෙකට වෙනස් අරමුණු. ඒ අතරින් දිවයිනේ අනාගතය තීරණය වුණා.",
+    "en": "Kotte, Sitawaka, Kandy, and Jaffna—different kingdoms, different ambitions. Their choices helped shape the island's future.",
+    "cue": "Restrained percussion builds"
+  },
+  "TR_004": {
+    "speaker": "Maya",
+    "section": "Trailer",
+    "si": "මේ පුස්කොළ ලියවිලිවල තියෙන්නේ කාගේ කතාවද?",
+    "en": "Whose stories are written on these palm-leaf manuscripts?",
+    "cue": "Intimate room tone, palm-leaf rustle"
+  },
+  "TR_005": {
+    "speaker": "Grandfather",
+    "section": "Trailer",
+    "si": "අපේ හැමෝගෙම. ජයගත් අයගේ විතරක් නොවෙයි—ජීවත්වෙන්න සටන් කළ අයගේත්.",
+    "en": "Ours. Not only the stories of those who won, but also of those who fought simply to survive.",
+    "cue": "Soft room tone"
+  },
+  "TR_006": {
+    "speaker": "Maya",
+    "section": "Trailer",
+    "si": "එහෙනම් ඒ කතා නැති වෙන්න මම ඉඩ දෙන්නේ නැහැ.",
+    "en": "Then I won't let those stories disappear.",
+    "cue": "Music lifts into title"
+  },
+  "OP_001": {
+    "speaker": "Narrator",
+    "section": "Opening 1658",
+    "si": "1658. යාපනයත් ඕලන්ද පාලනයට යටත් වුණා. පෘතුගීසි පාලනය අවසන් වුණත්, දිවයිනේ වෙරළබඩ ප්‍රදේශවල විදේශීය පාලනය අවසන් වුණේ නැහැ.",
+    "en": "1658. Jaffna passed into Dutch hands. Portuguese rule had ended, but foreign rule along the island's coasts had not.",
+    "cue": "Distant cannon, gulls, wind"
+  },
+  "OP_002": {
+    "speaker": "Grandfather",
+    "section": "Opening 1658",
+    "si": "මේ පුස්කොළ ටික රැකගන්න, දුවේ. මෙහි තියෙන්නේ රජවරුන්ගේ නම් විතරක් නොවෙයි. අපේ ගම්වල, වෙළෙඳපොළවල, විහාරවල, කෝවිල්වල සහ මුහුදු තීරයේ මිනිසුන්ගේ මතකයයි.",
+    "en": "Keep these palm-leaf records safe, child. They hold more than the names of kings. They hold the memories of people from our villages, markets, temples, kovils, and shores.",
+    "cue": "Palm-leaf rustle"
+  },
+  "OP_003": {
+    "speaker": "Maya",
+    "section": "Opening 1658",
+    "si": "මම මේවා කොහෙට ගෙනියන්නද?",
+    "en": "Where should I take them?",
+    "cue": "Soft room tone"
+  },
+  "OP_004": {
+    "speaker": "Grandfather",
+    "section": "Opening 1658",
+    "si": "තවමත් ඒ කතා අහන්න කැමති මිනිසුන් ඉන්න තැන්වලට. කවුරුත් නොලියූ කතාත් අමතක වෙන්න දෙන්න එපා.",
+    "en": "To the people who are still willing to listen. And do not let the stories that no one wrote be forgotten.",
+    "cue": "Music begins to rise"
+  },
+  "OP_005": {
+    "speaker": "Maya",
+    "section": "Opening 1658",
+    "si": "මම ඒවා රැකගන්නම්. ඒත් මට ඇත්ත දැනගන්න ඕනෑ.",
+    "en": "I will protect them. But I need to know what really happened.",
+    "cue": "Short pause"
+  },
+  "OP_006": {
+    "speaker": "Narrator",
+    "section": "Opening 1658",
+    "si": "එම කතාවේ මුල් පිටුවලට අපි ආපසු යමු—දහසයවන සියවසේ මුල් දශකවලට, පෘතුගීසි නැව් ලංකාවේ වෙරළට ළඟා වූ කාලයට.",
+    "en": "Let us turn back to the first pages of this story—to the early decades of the sixteenth century, when Portuguese ships reached Lanka's shores.",
+    "cue": "Harbour dawn ambience"
+  },
+  "NPC_001": {
+    "speaker": "Village elder",
+    "section": "Ambient",
+    "si": "වැව් බැම්ම හොඳින් තියාගන්න. වතුර නැති වුණොත් කුඹුරුත් ගමත් දෙකම විනාශයි.",
+    "en": "Keep the tank bund in good repair. Without water, both the fields and the village will suffer.",
+    "cue": "Village ambience"
+  },
+  "NPC_002": {
+    "speaker": "Cinnamon worker",
+    "section": "Ambient",
+    "si": "අපි කුරුඳු පොතු ගලවන්නේ දවසේ මහන්සියට. ඒත් ඒ කුරුඳු වෙනුවෙන් රජවරුත් විදේශිකයොත් බලය ඉල්ලනවා.",
+    "en": "We peel cinnamon bark for our daily bread. Yet kings and foreigners struggle for power over it.",
+    "cue": "Plantation ambience"
+  },
+  "NPC_003": {
+    "speaker": "Coastal merchant",
+    "section": "Ambient",
+    "si": "වරායට එන හැම නැවක්ම වෙළෙඳාමට විතරක් එන්නේ නැහැ. සමහර නැව් එක්ක බලයත් එනවා.",
+    "en": "Not every ship that enters the harbour comes only to trade. Some bring power with them.",
+    "cue": "Harbour market ambience"
+  },
+  "NPC_004": {
+    "speaker": "Kandyan guard",
+    "section": "Ambient",
+    "si": "මේ මාර්ගයෙන් කන්දට යන්න අවසර නැහැ. ඔබ කවුද, කාගේ අවසරයෙන්ද පැමිණියේ?",
+    "en": "No one passes into the highlands by this road without permission. Who are you, and who sent you?",
+    "cue": "Forest wind, distant birds"
+  },
+  "NPC_005": {
+    "speaker": "Jaffna archivist",
+    "section": "Ambient",
+    "si": "මේ යාපනයේ ලේඛන අපේ පවුල්වලත් අපේ දේවාලවලත් මතකයයි. ඒවා ආරක්ෂා කරගැනීම අපේ වගකීම.",
+    "en": "These Jaffna records hold the memory of our families and our temples. Protecting them is our responsibility.",
+    "cue": "Quiet archive room"
+  },
+  "NPC_006": {
+    "speaker": "Portuguese captain",
+    "section": "Ambient",
+    "si": "මේ වරාය පාලනය කළොත් වෙළෙඳ මාර්ගයත් අපේ අතට ගන්න පුළුවන්. ඒත් මෙහි රජවරුන්ගේ සහයෝගය තවමත් අපට අවශ්‍යයි.",
+    "en": "If we control this harbour, we can control the trade route. But we still need the cooperation of the island's rulers.",
+    "cue": "Fort courtyard ambience"
+  },
+  "NPC_007": {
+    "speaker": "Maya",
+    "section": "Ambient",
+    "si": "අපි අතීතය වෙනස් කරන්න බැහැ. ඒත් ඒ ගැන කියන කතාව සම්පූර්ණ කරන්න පුළුවන්.",
+    "en": "We cannot change the past. But we can make its story whole.",
+    "cue": "Manuscript reveal sound"
+  },
+  "NPC_008": {
+    "speaker": "Grandfather",
+    "section": "Ambient",
+    "si": "ලියවිල්ලක තිබෙන දේ අසන්න. ඒත් එය නොලියූ මිනිසුන්ගේ හඬත් අමතක කරන්න එපා.",
+    "en": "Listen to what the record says. But do not forget the voices of those it leaves unwritten.",
+    "cue": "Soft indoor ambience"
+  },
+  "NPC_009": {
+    "speaker": "Fisherman",
+    "section": "Ambient",
+    "si": "අද මුහුද නිහඬයි. ඒත් ඈතින් පෙනෙන නැව් ගැන මට හිතේ සැනසීමක් නැහැ.",
+    "en": "The sea is calm today. But those ships on the horizon do not ease my mind.",
+    "cue": "Waves, rigging"
+  },
+  "NPC_010": {
+    "speaker": "Market woman",
+    "section": "Ambient",
+    "si": "මිල ගැන කතා කරන්න පුළුවන්. ඒත් බය කරලා මගේ බඩු ගන්න නම් බැහැ.",
+    "en": "We can bargain over the price. But you will not frighten me into giving away my goods.",
+    "cue": "Market chatter"
+  },
+  "NPC_011": {
+    "speaker": "Temple attendant",
+    "section": "Ambient",
+    "si": "පාවහන් මෙතැන තබන්න. ඇතුළට යන විට නිහඬව හා ගෞරවයෙන් හැසිරෙන්න.",
+    "en": "Leave your footwear here. Inside, please remain quiet and respectful.",
+    "cue": "Temple courtyard ambience"
+  },
+  "NPC_012": {
+    "speaker": "Boatman",
+    "section": "Ambient",
+    "si": "වඩදිය එනකම් ඉන්න. දැන් පිටත් වුණොත් බෝට්ටුව වැලි මත හිරවෙයි.",
+    "en": "Wait for the tide to turn. Leave now, and the boat will run aground.",
+    "cue": "Water lapping against boat"
+  },
+  "HIST_1521": {
+    "speaker": "Narrator",
+    "section": "History transition",
+    "si": "1521දී විජයබාහු රජුගේ පුතුන් අතර ඇති වූ අනුප්‍රාප්තික ගැටුමෙන් පැරණි කෝට්ටේ රාජ්‍යය කොටස් තුනකට බෙදී ගියා: කෝට්ටේ, සීතාවක සහ රයිගම.",
+    "en": "In 1521, a succession struggle among King Vijayabahu's sons divided the old Kingdom of Kotte into three: Kotte, Sitawaka, and Rayigama.",
+    "cue": "Low restrained score"
+  },
+  "HIST_1594": {
+    "speaker": "Narrator",
+    "section": "History transition",
+    "si": "1594දී පෘතුගීසි හමුදාව කන්ද උඩරටට ගමන් කළේ දෝන කතරිනා—කුසුමාසන දේවිය—සිංහාසනයට පත් කිරීමේ අරමුණින්. දන්තුරේදී එම මෙහෙයුම විනාශකාරී පරාජයකට පත්වුණා.",
+    "en": "In 1594, a Portuguese expedition advanced into the Kandyan kingdom with the aim of placing Dona Catherina, known as Kusumasana Devi, on the throne. The campaign ended in a disastrous defeat at Danture.",
+    "cue": "Campaign ambience, then pause"
+  },
+  "HIST_1619": {
+    "speaker": "Narrator",
+    "section": "History transition",
+    "si": "1619දී පෘතුගීසි හමුදා යාපනය රාජධානිය යටත් කරගත්තා. එය උතුරේ දේශපාලන බලතුලනය වෙනස් කළ තීරණාත්මක සිදුවීමක් වුණා.",
+    "en": "In 1619, Portuguese forces conquered the Kingdom of Jaffna, changing the political balance in the north.",
+    "cue": "Northern coastal ambience"
+  },
+  "HIST_1630": {
+    "speaker": "Narrator",
+    "section": "History transition",
+    "si": "1630දී රන්දෙණිවෙලදී පෘතුගීසි හමුදාවට දැඩි පරාජයක් අත් වුණා. කන්ද උඩරට අත්පත් කරගැනීම පහසු කාර්යයක් නොවන බව එම සටන පෙන්වා දුන්නා.",
+    "en": "In 1630, Portuguese forces suffered a major defeat at Randeniwela. The battle showed that conquering the Kandyan highlands would not be easy.",
+    "cue": "Mountain wind, distant battle ambience"
+  },
+  "HIST_1638": {
+    "speaker": "Narrator",
+    "section": "History transition",
+    "si": "1638දී ගන්නෝරුවේදී පෘතුගීසි හමුදාව නැවතත් පරාජයට පත්වුණා. එම වසරේ කන්ද උඩරට රාජධානිය පෘතුගීසීන්ට එරෙහිව ඕලන්දයන් සමඟ සන්ධානයකට එළඹුණා. එහෙත් නව සන්ධානකරුවන්ටත් තමන්ගේ වෙළෙඳ හා භූමි අරමුණු තිබුණා.",
+    "en": "In 1638, Portuguese forces were defeated again at Gannoruwa. That same year, the Kandyan kingdom formed an alliance with the Dutch against Portugal. But the new allies had their own commercial and territorial ambitions.",
+    "cue": "Battle score resolves into uneasy music"
+  },
+  "HIST_1656_58": {
+    "speaker": "Narrator",
+    "section": "History transition",
+    "si": "1656දී කොළඹ ඕලන්දයන් අතට පත්වුණා. 1658දී යාපනයත් අහිමි වූ විට, දිවයිනේ පෘතුගීසි පාලනය අවසන් වුණා. එහෙත් වෙරළබඩ ප්‍රදේශවල යුරෝපීය අධිරාජ්‍ය බලපෑම අවසන් වුණේ නැහැ.",
+    "en": "Colombo fell to the Dutch in 1656. When Jaffna followed in 1658, Portuguese rule on the island came to an end. European imperial power along the coasts did not.",
+    "cue": "Fort gate closes, flag and wind"
+  }
+}

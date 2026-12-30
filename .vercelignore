@@ -1,0 +1,6 @@
+# not needed to build the site
+assets-src
+resources
+docs
+tools
+tests

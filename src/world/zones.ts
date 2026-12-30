@@ -1,0 +1,142 @@
+import type { Place, PlaceOpts, Scatter, ZoneDef } from './zone';
+import { T } from '../core/i18n';
+import { clamp, fbm, lerp, noise, segDist, smooth } from '../core/math';
+
+// ---------- layout helpers
+const row = (a: string, n: number, f: (i: number) => readonly [number, number, number?], o?: PlaceOpts): Place[] => Array.from({ length: n }, (_, i) => { const [x, z, d] = f(i); return [a, x, z, d ?? 0, o] as Place; });
+/** Walled rectangle with corner bastions; gate = side that opens (n, e, s, w). */
+function fort(cx: number, cz: number, w: number, d: number, gate: string, y: number): Place[] {
+  const out: Place[] = [], side = (k: string, len: number, at: (o: number) => [number, number], deg: number) => {
+    const g = k === gate; for (let o = g ? 8.4 : 4; o < len / 2 - 1; o += 8) for (const s of [1, -1]) { const [x, z] = at(o * s); out.push(['fort_wall', x, z, deg, { y }]); } if (g) { const [x, z] = at(0); out.push(['fort_gate', x, z, deg, { y }]); }
+  };
+  side('s', w, o => [cx + o, cz + d / 2], 0); side('n', w, o => [cx + o, cz - d / 2], 180); side('e', d, o => [cx + w / 2, cz + o], 90); side('w', d, o => [cx - w / 2, cz + o], 270);
+  for (const i of [1, -1]) for (const j of [1, -1]) out.push(['bastion', cx + i * w / 2, cz + j * d / 2, 0, { y }]); return out;
+}
+/** Little clay lamps along a line. */
+const lamps = (n: number, a: readonly [number, number], b: readonly [number, number], dy = 0): Place[] => row('lamp_clay', n, i => [a[0] + (b[0] - a[0]) * i / (n - 1), a[1] + (b[1] - a[1]) * i / (n - 1)], { dy, s: 1.6 });
+const lilies = (n: number): Scatter[] => [{ a: 'lily', n, float: true, s: [.8, 1.5] }, { a: 'lotus', n: Math.round(n * .35), float: true, s: [.8, 1.3] }];
+const market = (x: number, z: number, deg = 0): Place[] => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180), at = (a: number, b: number): [number, number] => [x + a * c + b * s, z - a * s + b * c]; return [...row('stall', 3, i => [...at(i * 4.6 - 4.6, 0), deg] as [number, number, number]), ['basket_pepper', ...at(-5.6, 1.3)], ['basket_rice', ...at(-4.7, 1.4)], ['basket_chili', ...at(-3.9, 1.3)], ['basket_turmeric', ...at(-.6, 1.4)], ['pot_large', ...at(1.6, 1.6)], ['pot', ...at(2.5, 1.5)], ['basket_fish', ...at(4.3, 1.4)], ['sack', ...at(5.6, 1.3)]]; };
+const jungle = (n: number, not: Scatter['not'], min = 1.5): Scatter[] => [{ a: ['tree_a', 'tree_c', 'tree_a'], n, min, not }, { a: 'tree_b', n: Math.round(n * .09), min, not }, { a: 'palm_a', n: Math.round(n * .22), min, not }, { a: 'areca', n: Math.round(n * .2), min, not }, { a: 'banana', n: Math.round(n * .16), min, not }, { a: 'ehela', n: Math.max(4, Math.round(n * .07)), min, not }];
+const under = (n: number, not?: Scatter['not'], min = 1.2): Scatter[] => [{ a: 'grass', n: n * 62, min, not, s: [.7, 1.6] }, { a: 'flowers', n: n * 11, min, not, s: [.7, 1.4], patch: true }, { a: 'fern', n, min, not }, { a: 'bush', n: Math.round(n * .7), min, not }, { a: ['rock_a', 'rock_b'], n: Math.round(n * .12), s: [.4, 1.5], min, not }];
+/** A hinged door in the front opening of a house or hut (d = depth of the building). */
+const door = (x: number, z: number, deg: number, d: number): Place => { const a = deg * Math.PI / 180, lx = -.5, lz = d / 2 + .02; return ['door', x + lx * Math.cos(a) + lz * Math.sin(a), z - lx * Math.sin(a) + lz * Math.cos(a), deg, { door: true, dyn: 12, dy: .32, pad: false }]; };
+/** Beach profile: d = metres inland from the shoreline. */
+const shore = (d: number, rise = 2.2) => d < 0 ? Math.max(d * .11, -7) : Math.min(d * .085, rise);
+const near = (x: number, z: number, line: readonly (readonly [number, number])[]) => { let d = 1e9; for (let i = 1; i < line.length; i++) d = Math.min(d, segDist(x, z, line[i - 1], line[i])); return d; };
+const coastPalms: Scatter = { a: ['palm_a', 'palm_b'], n: 110, max: 9, s: [.8, 1.25] };
+
+const forestRoad = [[0, 118], [6, 80], [22, 52], [8, 22], [-14, -4], [-8, -36], [6, -66], [0, -118]] as const;
+const passRoad = [[-8, 118], [-20, 78], [6, 46], [22, 14], [-2, -18], [-18, -50], [4, -80], [10, -118]] as const;
+const river = [[-30, -130], [-44, -60], [-36, 0], [-48, 60], [-38, 130]] as const;
+const kandyRoad = [[0, 108], [4, 70], [0, 34], [0, -14]] as const;
+
+export const ZONES: Record<string, ZoneDef> = {
+  colombo_harbour: {
+    id: 'colombo_harbour', name: T('Colombo harbour', 'කොළඹ වරාය'), size: 220, sky: 'dawn', sound: 'sea', seed: 11, water: 0,
+    height: (x, z) => { const d = x + 34 + 9 * Math.sin(z * .032) + (noise(x * .05, z * .05) - .5) * 5; return shore(d) + (d > 0 ? fbm(x * .03, z * .03) * 1.1 - .4 : 0) * smooth(2, 14, d) + smooth(52, 108, x) * fbm(x * .02 + 5, z * .02) * 15; },
+    roads: [[[-24, 0], [-6, 1], [14, -2], [40, 4], [62, 30]], [[2, 0], [4, -34], [-4, -62]], [[6, 1], [10, 34], [2, 66]]], roadWidth: 2.4,
+    flats: [[6, 0, 18, 1.9, 10], [-6, -66, 17, 2.0, 10]],
+    place: [
+      ...row('jetty', 7, i => [-27 - i * 4, 0], { y: .95 }), ['dhoni', -44, 5.2, 84, { y: 0 }], ['oruwa', -25, 17, 70], ['oruwa', -27, 23, 95], ['oruwa_sail', -46, 32, 20, { y: 0 }], ['oruwa', -23, -20, 110],
+      ['ship_portuguese', -88, -34, 25, { y: 0, noCollide: true }], ['ship_portuguese', -97, 40, 160, { y: 0, noCollide: true }],
+      ['stall', 4, -8, 180], ['stall', 10, -8.5, 180], ['stall', 4, 8.5, 0], ['stall', 11, 8, 0], ['stall', 17, 6.5, -12],
+      ['basket_pepper', 3.2, -7.3], ['basket_turmeric', 4.1, -7.2], ['basket_chili', 5, -7.4], ['basket_rice', 9.4, -7.6], ['basket_fish', 10.4, 7.2], ['basket', 11.6, 7.1], ['pot_large', 6.4, 9.6], ['pot', 7.1, 9.2], ['pot', 7, 10], ['sack', 12.6, -9.4], ['sack', 13.3, -9], ['cinnamon_stack', -8, 5, 20], ['cinnamon_stack', -8.4, 6.4, 12], ['crate', -9.5, 8, 10], ['barrel', -10.6, 7, 0],
+      ['house', 28, -12, 200], ['house', 32, 15, 330], door(28, -12, 200, 5), door(32, 15, 330, 5), ['hut', 20, 24, 20], door(20, 24, 20, 3.8), ['hut', 14, -26, 150], ['hut', 24, 40, 340], ['hut_small', -4, 28, 40], ['hut_small', 6, 44, 10], ['hut', -4, 52, 80], ['shed', -12, -18, 90], ['hut_small', 34, -34, 210],
+      ['net_rack', -16, 20, 30], ['net_rack', -18, 27, 10], ['fish_rack', -13, 24, 15], ['fish_rack', -14, 31, 0], ['well', 18, 13], ['cart', 20, -3, 70], ['banner', 1, 3.6, 0], ['cow', 38, -4, 60], ['table', 27.8, -7.5, 20],
+      ...row('palisade', 4, i => [-14 + i * 4, -52.5]), ...row('palisade', 6, i => [10, -54.5 - i * 4, 90]), ...row('palisade', 4, i => [-8 + i * 4, -80]), ['shed', -8, -72, 180], ['shed', 3, -72, 180], ['cannon', -17, -58, 250], ['cannon', -18, -66, 270], ['crate', 6, -58, 12], ['crate', 7, -57, 40], ['crate', 6.4, -57.6, 5, { dy: .8 }], ['barrel', 5, -60], ['barrel', 5.7, -60.6], ['barrel', -3, -68], ['table', -3.2, -63, 0], ['flagpole', -12, -60], ['torch', -1, -53.5], ['torch', 3, -68],
+      ['crate', -2, 7, 5, { dyn: 16, name: 'load' }], ['crate', 15, -12, 30, { dyn: 14 }], ['barrel', 16.2, -11.2, 0, { dyn: 12 }],
+    ],
+    scatter: [{ ...coastPalms, not: [[6, 0, 17], [-6, -66, 18]] }, ...jungle(90, [[6, 0, 24], [-6, -66, 20]], 2.2), ...under(260, [[6, 0, 15], [-6, -66, 14]], 1.7)], spawn: [-20, 4, 90],
+  },
+  colombo_fort: {
+    id: 'colombo_fort', name: T('Portuguese Colombo', 'පෘතුගීසි කොළඹ'), size: 230, sky: 'day', sound: 'sea', seed: 21, water: 0,
+    height: (x, z) => shore(x + 64 + 6 * Math.sin(z * .045), 2.6) + smooth(60, 112, x) * fbm(x * .02, z * .02) * 9 + (x > -50 ? (noise(x * .06, z * .06) - .5) * .7 : 0),
+    flats: [[-12, 0, 47, 3, 10], [54, 2, 18, 2.8, 10]], roads: [[[-44, 0], [24, 0], [56, 2], [112, 8]], [[-12, -27], [-12, 27]], [[56, 2], [60, -40]], [[56, 2], [52, 46]]],
+    place: [...fort(-12, 0, 72, 64, 'e', 3), ['gate_leaf', 24.4, -1.55, 270, { y: 3.08, door: true, dyn: 40 }], ['gate_leaf', 24.4, 1.55, 90, { y: 3.08, door: true, dyn: 40 }], ['church', -29, -17, 0], ['house', -5, -18, 0], ['house', 10, -18, 0], ['house', -26, 17, 180], ['house', -3, 18, 180], ['shed', 12, 17, 180], ['well', -12, 5], ['flagpole', -18, -4], ['cannon', -42, -10, 270], ['cannon', -42, 0, 270], ['cannon', -42, 10, 270], ['cannon', 18, 10, 90], ['crate', 8, 13, 10], ['crate', 9, 12.4, 40], ['barrel', 6.8, 12.8], ['barrel', 14, 13.5], ['cinnamon_stack', 12, 14, 0], ['cinnamon_stack', 15.4, 16, 30], ['table', -26, 12, 0], ['chest', -24.2, 12.2, 180], ['torch', 20, 5], ['torch', 20, -5], ['torch', -8, 0],
+      ...market(54, -9, 0), ...market(56, 13, 180), ['hut', 72, -20, 250], ['hut', 74, 22, 290], ['hut_small', 64, 34, 330], ['hut_small', 50, 42, 10], ['hut', 58, -38, 170], ['hut_small', 78, -4, 270], ['cart', 40, -4, 80], ['oruwa', -66, 40, 40], ['oruwa', -64, 48, 20], ['ship_portuguese', -100, -40, 20, { y: 0, noCollide: true }], ['crate', 30, 6, 0, { dyn: 16, name: 'load' }]],
+    scatter: [{ ...coastPalms, n: 70, not: [[-12, 0, 52], [54, 2, 20]] }, ...jungle(90, [[-12, 0, 54], [56, 2, 26]], 1.6), ...under(200, [[-12, 0, 48], [54, 2, 16]])], spawn: [88, 6, 270],
+  },
+  kotte: {
+    id: 'kotte', name: T('Kotte royal city', 'කෝට්ටේ රාජකීය නගරය'), size: 220, sky: 'day', sound: 'market', seed: 31, water: 0,
+    height: (x, z) => { const r = Math.hypot(x / 1.1, z), isle = clamp((76 + 7 * Math.sin(Math.atan2(z, x) * 3) - r) * .13, -3, 2.6), way = x > 40 ? 1.5 - Math.max(0, Math.abs(z - 10) - 4) * .4 : -9; return Math.max(isle, way, (Math.max(Math.abs(x), Math.abs(z)) - 101) * .4); }, // city ringed by marsh and lake
+    flats: [[0, -18, 34, 2.8, 8], [0, 26, 24, 2.6, 10]], roads: [[[108, 10], [58, 10], [16, 10], [0, 4], [0, -22]], [[0, 4], [-32, 0], [-40, 6]], [[8, 10], [10, 40], [-10, 54]]],
+    place: [...lamps(9, [-9, -25.6], [9, -25.6]), ...lamps(7, [-38, 12.5], [-50, 12.5]), ['torch', 4, 14], ['torch', 20, 7], ['torch', 40, 7], ['torch', -20, -4], ['hall', 0, -36, 0], ['throne', 0, -39, 0, { dy: .9, pad: false }], ['lamp', -2.4, -35.5, 0, { dy: .9 }], ['lamp', 2.4, -35.5, 0, { dy: .9 }], ['mat', -3, -33, 0, { dy: .9 }], ['mat', 3, -33, 0, { dy: .9 }], ['shrine', -34, -22, 60], ['stupa', -44, 6], ['bo_platform', -30, 28], ['tree_b', -30, 28, 0, { dy: 1, pad: false, s: .8 }], ['fort_gate', 60, 10, 90], ...row('fort_wall', 3, i => [60, 18.4 + i * 8, 90]), ...row('fort_wall', 3, i => [60, 1.6 - i * 8, 90]),
+      ['house', 28, -24, 300], ['house', -20, -46, 20], ['house', 30, 30, 250], ['hut', 4, 52, 180], ['hut', -18, 48, 150], ['hut_small', 20, 48, 200], ['hut', 40, -4, 270], ...market(18, 22, 180), ['well', 0, 14], ['banner', -5, -24], ['banner', 5, -24], ['wall_low', -14, -24, 0], ['wall_low', -18, -24, 0], ['wall_low', 14, -24, 0], ['wall_low', 18, -24, 0], ['elephant', 22, -8, 230], ['oruwa', -64, 34, 40], ['oruwa', 20, 74, 100, { y: .05 }], ['drum', -8, 18, 0, { dy: .3 }], ['chest', 27, -19, 120], ['table', -20, -41.5, 20]],
+    scatter: [...lilies(260), { a: ['palm_a', 'areca'], n: 60, min: .9, not: [[0, -18, 36], [0, 24, 24]] }, ...jungle(66, [[0, -18, 38], [0, 24, 26], [60, 10, 14]], 1), ...under(170, [[0, -20, 26], [0, 22, 18]], .8)], spawn: [90, 10, 270],
+  },
+  sitawaka: {
+    id: 'sitawaka', name: T('Sitawaka', 'සීතාවක'), size: 230, sky: 'haze', sound: 'forest', seed: 41, water: 0,
+    height: (x, z) => { const d = near(x, z, river); return lerp(-2.4, 3 + fbm(x * .025, z * .025) * 3, smooth(6, 17, d)) + smooth(58, 112, Math.hypot(x - 12, z)) * fbm(x * .018 + 3, z * .018) * 26; },
+    flats: [[24, 0, 38, 4, 12], [-64, 4, 12, 3.4, 10]], roads: [[[-112, 6], [-64, 4], [-50, 3], [-22, 3], [6, 2], [24, -10]], [[6, 2], [30, 16], [32, 30]], [[24, 0], [70, 10], [112, 30]]],
+    place: [['bridge', -39.4, 3, 90, { y: 2.7 }], ['bridge', -31.6, 3, 90, { y: 2.7 }], ['hall', 24, -26, 0], ['throne', 24, -29, 0, { dy: .9, pad: false }], ['lamp', 21.6, -25.5, 0, { dy: .9 }], ['lamp', 26.4, -25.5, 0, { dy: .9 }], ['mandapa', 34, 40, 180], ['house', 50, -16, 290], ['house', 0, -26, 30], ['shed', 0, 16, 90], ['forge', 0, 15, 0], ['hut', -12, 26, 40], ['hut', 50, 14, 260], ['hut_small', 12, 34, 160], ['watchtower', -20, -8, 0], ...row('palisade', 3, i => [-18, 9 + i * 4, 90]), ...row('palisade', 3, i => [-18, -4.5 - i * 4, 90]), ...market(12, -12, 90), ['well', 18, 8], ['banner', 18, -15], ['banner', 30, -15], ['hut', -66, -8, 90], ['hut_small', -72, 16, 110], ['cart', -58, 9, 30], ['elephant', 44, -2, 200], ['crate', 2.4, 18, 0], ['pot_large', 13, 6]],
+    scatter: [...lilies(60), ...jungle(210, [[24, 0, 38], [-64, 4, 14]], 1.4), { a: 'bamboo', n: 24, min: .8, max: 4 }, ...under(280, [[24, 0, 30]], .9)], spawn: [-88, 6, 90],
+  },
+  paddy: {
+    id: 'paddy', name: T('Mulleriyawa fields', 'මුල්ලේරියාව කුඹුරු'), size: 240, sky: 'mist', sound: 'forest', seed: 51, water: 0, calm: true,
+    height: (x, z) => { const e = Math.min(Math.abs((x + 11.5 + 230) % 23 - 11.5), Math.abs((z + 9 + 180) % 18 - 9)), field = e < 1.1 ? .55 : lerp(.55, -.2, smooth(1.1, 1.9, e)), r = Math.hypot(x * .85, z); return lerp(field, 2.2 + fbm(x * .03, z * .03) * 5, smooth(74, 96, r + (noise(x * .04, z * .04) - .5) * 14)); },
+    flats: [[84, 0, 14, 2.6, 8], [-86, -8, 13, 2.6, 8]], roads: [[[118, 0], [84, 0], [70, 0], [-70, 0], [-86, -6], [-118, -10]], [[0, 0], [0, 72], [10, 110]]], roadWidth: 1.6,
+    place: [['hut', 86, -12, 270], ['hut', 90, 11, 250], ['hut_small', 78, 16, 200], ['shed', 78, -14, 180], ['plough', 60, 8, 40], ['buffalo', 46, 14, 100], ['buffalo', 50, 17, 130], ['buffalo', -20, 30, 20], ['egret', 30, 12], ['egret', 16, -14], ['egret', -30, 16], ['egret', -10, 36], ['shed', -86, -16, 90], ['shed', -92, 2, 90], ...row('palisade', 4, i => [-74, -14 + i * 4 + (i > 1 ? 4 : 0), 90]), ['cannon', -76, -8, 90], ['crate', -82, -2, 20], ['barrel', -83, 0], ['banner', -76, 6], ['banner', 72, 5], ['cart', 82, 4, 80], ['bush', 0, 0, 0, { noCollide: true }]],
+    scatter: [{ a: 'lily', n: 160, float: true, s: [.6, 1] }, { a: 'paddy', n: 12000, wet: true, max: .02, s: [.7, 1.05] }, ...jungle(170, [[84, 0, 15], [-86, -8, 14]], 1.6), ...under(170, [[84, 0, 12], [-86, -8, 12]], 1.3)], spawn: [100, 0, 270],
+  },
+  mannar: {
+    id: 'mannar', name: T('Mannar', 'මන්නාරම'), size: 220, sky: 'haze', sound: 'sea', seed: 61, water: 0, ground: 'sand',
+    height: (x, z) => shore(z + 58 + 7 * Math.sin(x * .04), 1.9) - smooth(60, 100, x) * 4.4 + (noise(x * .05, z * .05) - .5) * .6, flats: [[-34, 10, 32, 2, 8], [24, 4, 16, 1.9, 8]],
+    roads: [[[-2, 10], [24, 6], [24, 60], [10, 108]], [[24, 6], [22, -46]]], place: [...fort(-34, 10, 40, 40, 'e', 2), ['church', -40, 8, 90], ['house', -26, -1, 0], ['cannon', -48, -4, 200], ['barrel', -22, 20], ['crate', -23.4, 21, 20], ...market(24, -6, 0), ['shed', 40, -20, 200], ['shed', 14, -28, 170], ['hut', 40, 22, 270], ['hut', 12, 34, 100], ['hut_small', 38, 42, 250], ['oruwa_sail', 12, -52, 10], ['oruwa', 20, -53, 350], ['oruwa', 30, -52, 15], ['dhoni', 0, -72, 60, { y: 0 }], ['net_rack', 32, -38, 20], ['basket_fish', 15, -26], ['chest', 41, -18, 30], ['tree_b', 2, 54, 0, { s: 1 }], ['tree_b', 58, 14, 80, { s: .9 }], ['well', 30, 16], ['cow', 20, 48, 40]],
+    scatter: [{ a: 'palmyra', n: 60, min: 1.1, not: [[-34, 10, 34], [24, 0, 20]] }, { a: 'tree_c', n: 40, min: 1.2, not: [[-34, 10, 34], [24, 0, 22]] }, ...under(70, [[-34, 10, 30], [24, 0, 16]], 1)], spawn: [12, 96, 180],
+  },
+  temple: {
+    id: 'temple', name: T('Temple village', 'විහාර ගම'), size: 210, sky: 'dawn', sound: 'forest', seed: 71, height: (x, z) => 2 + fbm(x * .03, z * .03) * 3 + smooth(50, 100, Math.hypot(x, z)) * fbm(x * .02, z * .02 + 7) * 22,
+    flats: [[0, -26, 32, 6, 14], [16, 30, 24, 3.6, 12]], roads: [[[0, 104], [6, 60], [12, 30], [0, 6], [0, -16]], [[0, -16], [-24, -20]], [[0, -16], [24, -22]]],
+    place: [...lamps(13, [-7, -29], [7, -29]), ...lamps(7, [23, -22.4], [29, -22.4]), ...lamps(5, [-3, -5], [3, -5]), ['stupa', 0, -36], ['shrine', -26, -24, 60], ['bo_platform', 26, -26], ['tree_b', 26, -26, 0, { dy: 1, pad: false, s: .85 }], ['hut', -14, -50, 20], ['hut', 14, -50, 340], ['lamp', -3, -27], ['lamp', 3, -27], ['wall_low', -9, -6], ['wall_low', -5, -6], ['wall_low', 5, -6], ['wall_low', 9, -6], ['shed', 32, 26, 270], ['potter_wheel', 31, 26], ['pot_large', 34, 29], ['pot', 33, 24], ['pot', 34, 23.4], ['pot_large', 33.4, 22.6], ['shed', 24, 44, 200], ['loom', 24, 44, 20], ['shed', -4, 40, 100], ['table', -4, 40, 100], ['hut', 40, 40, 240], ['hut', -14, 24, 80], ['hut_small', 4, 54, 160], ['well', 12, 18], ['table', -14, -44, 20]],
+    scatter: [...jungle(200, [[0, -28, 32], [16, 32, 26]], 1), ...under(280, [[0, -28, 26], [16, 32, 18]], 1)], spawn: [4, 80, 180],
+  },
+  forest: {
+    id: 'forest', name: T('The road to Danture', 'දන්තුරේ මාර්ගය'), fall: { top: [46, 8], pool: [19, 15], w: 4 }, size: 240, sky: 'mist', sound: 'forest', seed: 81, height: (x, z) => { const d = near(x, z, forestRoad); return 3 + z * -.03 + fbm(x * .04, z * .04) * 2 + smooth(6, 34, d + (noise(x * .07, z * .07) - .5) * 12) * (4 + fbm(x * .02, z * .02) * 24); }, roads: [forestRoad], roadWidth: 3,
+    flats: [[6, -66, 17, 5.6, 9], [22, 52, 15, 2.6, 8]], place: [['shed', 28, 44, 240], ['cart', 20, 54, 30], ['cart', 9.5, 20, 160], ['crate', 24, 58, 10], ['barrel', 25.4, 57.4], ['banner', 16, 48], ['shed', -4, -74, 60], ['crate', -3, -70, 0], ['torch', 4, -60], ['torch', 12, -72], ['rock_a', -8, 0, 0, { s: 1.8 }], ['rock_a', -22, -12, 40, { s: 2 }]],
+    scatter: [...jungle(430, [[6, -66, 15], [22, 52, 14]], 0), { a: 'bamboo', n: 50 }, ...under(560, [[6, -66, 11], [22, 52, 10]], 0)], spawn: [2, 100, 180],
+  },
+  cinnamon: {
+    id: 'cinnamon', name: T('Cinnamon lands', 'කුරුඳු වතු'), size: 210, sky: 'haze', sound: 'forest', seed: 91, height: (x, z) => 2 + fbm(x * .028, z * .028) * 4 + smooth(66, 104, Math.hypot(x, z)) * fbm(x * .02 + 2, z * .02) * 14,
+    flats: [[0, 0, 22, 4, 12]], roads: [[[-104, 10], [-40, 6], [0, 2], [44, -8], [104, -20]], [[0, 2], [6, 50], [0, 104]]],
+    place: [['shed', -8, -10, 160], ['shed', 6, -12, 190], ['house', 18, 10, 250], ['hut', -18, 12, 120], ['hut_small', -10, 20, 150], ['cinnamon_stack', -9, -9], ['cinnamon_stack', -6.6, -10.6, 20], ['cinnamon_stack', 6, -11, 10], ['mat', 3.4, -6.5], ['cinnamon_bundle', 3.4, -6.5, 0, { dy: .03 }], ['mat', 0, -6, 20], ['cart', 10, 3, 70], ['cow', 14, -2, 30], ['table', 14, 5.6, 70], ['well', -4, 12], ['basket', -4, -7], ['crate', 12, -9, 30], ['torch', -2, -3], ['hut', 40, 24, 220], ['hut_small', -44, -10, 60]],
+    scatter: [{ a: 'cinnamon_bush', n: 620, not: [[0, 0, 24]], s: [.8, 1.2] }, ...jungle(90, [[0, 0, 26]], 0), ...under(220, [[0, 0, 18]], 0)], spawn: [-80, 10, 90],
+  },
+  tank: {
+    id: 'tank', name: T('The village tank', 'ගම්වැව'), size: 220, sky: 'day', sound: 'forest', seed: 101, water: 3.4, waterIn: (_, z) => z < -8,
+    height: (x, z) => { const bank = near(x, z, [[-74, -14], [-40, -8], [40, -8], [74, -14]]), rim = 1.2 + smooth(70, 106, Math.hypot(x, z * .9)) * 9; if (z < -8) return Math.max(lerp(5, .2, smooth(3, 15, bank)), rim - 1 + smooth(66, 90, Math.hypot(x, z)) * 4); return Math.max(lerp(5, .8, smooth(3, 10, bank)), .8 + smooth(64, 106, Math.hypot(x, z)) * 9) + (noise(x * .06, z * .06) - .5) * .4; },
+    flats: [[20, 46, 20, 1.6, 10]], roads: [[[0, 108], [12, 70], [18, 46], [0, 14], [0, -7]], [[-44, -8], [44, -8]]], roadWidth: 1.8,
+    place: [...lamps(6, [-33.4, 36.4], [-26.6, 36.4]), ['sluice', 0, -8, 0, { y: 2.8 }], ['sluice_gate', 0, -10.2, 0, { y: 2.7 }], ['hut', 30, 40, 250], ['hut', 32, 54, 260], ['hut_small', 8, 56, 130], ['shed', 6, 40, 90], ['well', 20, 52], ['bo_platform', -30, 40], ['tree_b', -30, 40, 0, { dy: 1, pad: false, s: .8 }], ['buffalo', -16, 20, 40], ['buffalo', -20, 24, 70], ['plough', -12, 17, 30], ['egret', -30, 14], ['egret', 26, 16], ['cart', 12, 48, 20], ['oruwa', -30, -20, 60, { y: 3.4 }], ...row('rock_b', 9, i => [-32 + i * 8, -12.4, i * 40])],
+    scatter: [...lilies(300), { a: 'paddy', n: 3200, in: [-26, 18, 24], max: 1.6 }, { a: 'paddy', n: 2400, in: [36, 14, 18], max: 1.6 }, ...jungle(130, [[20, 46, 22], [-26, 18, 26], [36, 14, 20], [0, -8, 22]], 1), ...under(170, [[20, 46, 16], [-26, 18, 25], [36, 14, 19]], .9)], spawn: [4, 92, 180],
+  },
+  jaffna: {
+    id: 'jaffna', name: T('Nallur, Jaffna', 'නල්ලූර්, යාපනය'), size: 230, sky: 'day', sound: 'market', seed: 111, water: 0, ground: 'sand', height: (x, z) => 1.9 - smooth(74, 98, z + 5 * Math.sin(x * .05)) * 4.6 + (noise(x * .05, z * .05) - .5) * .5,
+    flats: [[0, -30, 36, 2.2, 10]], roads: [[[0, 72], [0, 20], [0, -26]], [[-60, 4], [0, 6], [70, 0], [112, -10]], [[34, 2], [38, -34]]], roadWidth: 3,
+    place: [['gopuram', 0, -26, 0], ['mandapa', 0, -50, 0], ...row('wall_low', 6, i => [7.5 + i * 4, -26]), ...row('wall_low', 6, i => [-7.5 - i * 4, -26]), ...row('wall_low', 10, i => [29.5, -28 - i * 4, 90]), ...row('wall_low', 10, i => [-29.5, -28 - i * 4, 90]), ['lamp', -2.4, -42], ['lamp', 2.4, -42], ...market(-14, 4, 0), ...market(14, 5, 0), ...market(-14, 18, 180), ['hall', -58, -22, 90], ['throne', -61, -22, 90, { dy: .9, pad: false }], ['house', 42, -40, 270], ['house', 46, -20, 270], ['house', 54, 18, 300], ['hut', 30, 34, 200], ['hut', -34, 36, 150], ['hut_small', -50, 18, 100], ['well', 20, -6], ['cow', -24, -8, 60], ['cow', 26, 14, 200], ['oruwa_sail', 10, 82, 10, { y: 0 }], ['oruwa', -8, 76, 350], ['oruwa', 24, 77, 20], ['dhoni', -30, 86, 60, { y: 0 }], ['table', 39, -40, 90], ['chest', 38.4, -37.6, 60], ['cart', 8, 40, 20], ['crate', 6, 60, 0, { dyn: 15, name: 'load' }]],
+    scatter: [{ a: 'palmyra', n: 130, min: 1, not: [[0, -36, 34], [0, 8, 26], [-58, -22, 16]] }, { a: ['tree_c', 'palm_b'], n: 60, min: 1.1, not: [[0, -36, 34], [0, 8, 28], [-58, -22, 16]] }, ...under(90, [[0, -36, 32], [0, 8, 24]], 1)], spawn: [78, 0, 270],
+  },
+  highlands: {
+    id: 'highlands', name: T('Central highlands', 'මධ්‍යම කඳුකරය'), fall: { top: [60, 27], pool: [33, 17], w: 5 }, size: 250, sky: 'mist', sound: 'wind', seed: 121, height: (x, z) => { const d = near(x, z, passRoad); return 10 + z * -.09 + fbm(x * .05, z * .05) * 2 + smooth(7, 46, d + (noise(x * .06, z * .06) - .5) * 10) * (12 + fbm(x * .016, z * .016) * 44); }, roads: [passRoad], roadWidth: 3,
+    flats: [[4, 44, 15, 6.4, 9], [-14, -46, 20, 14.6, 10]], place: [['shed', 12, 50, 230], ['cart', 0, 50, 40], ['crate', 6, 52], ['barrel', 7.2, 51.4], ['banner', -4, 40], ['watchtower', -26, -52, 0], ['shed', -20, -38, 120], ['torch', -8, -40], ['torch', -20, -56], ['rock_a', 14, 24, 0, { s: 2 }], ['rock_a', 8, -10, 70, { s: 2.4 }], ['cannon', -2, 38, 200]],
+    scatter: [...jungle(260, [[4, 44, 14], [-14, -46, 19]], 0), { a: ['rock_a', 'rock_b'], n: 130, s: [.6, 2.6] }, ...under(420, [[4, 44, 10], [-14, -46, 13]], 0)], spawn: [-10, 104, 180],
+  },
+  kandy: {
+    id: 'kandy', name: T('Senkadagala, Kandy', 'සෙංකඩගල, මහනුවර'), fall: { top: [-88, 30], pool: [-52, 22], w: 5 }, size: 230, sky: 'mist', sound: 'forest', seed: 131, height: (x, z) => 6 + fbm(x * .03, z * .03) * 2 + smooth(46, 108, Math.hypot(x, z - 14)) * (10 + fbm(x * .017, z * .017 + 4) * 40) * smooth(4, 26, near(x, z, kandyRoad)), roads: [kandyRoad, [[0, 34], [34, 20]], [[0, 34], [-34, 24]]], // no lake: that was made in the 19th century
+    flats: [[0, -14, 40, 8, 12], [0, 40, 20, 6.6, 10]], place: [...lamps(9, [-7, -5.4], [-19, -5.4], 1.0), ...lamps(9, [7, -5.4], [19, -5.4], 1.0), ['hall', 0, -32, 0], ['throne', 0, -35, 0, { dy: .9, pad: false }], ['lamp', -2.4, -31.5, 0, { dy: .9 }], ['lamp', 2.4, -31.5, 0, { dy: .9 }], ['shrine', 28, -22, 300], ['house', -28, -20, 60], ['house', -30, 6, 90], ['hut', 34, 8, 260], ['hut', 24, 34, 220], ['hut', -26, 36, 130], ['hut_small', -14, 48, 160], ...market(-14, 18, 90), ...row('wall_low', 4, i => [-5 - i * 4, -6]), ...row('wall_low', 4, i => [5 + i * 4, -6]), ...row('palisade', 4, i => [-5.2 - i * 4, 74]), ...row('palisade', 4, i => [13 + i * 4, 74]), ['torch', -2, 73], ['torch', 10, 73], ['banner', -7, -18], ['banner', 7, -18], ['elephant', 16, -4, 200], ['well', 12, 26], ['shed', 32, 24, 270], ['table', 32, 24, 90]],
+    scatter: [...jungle(240, [[0, -14, 40], [0, 40, 22]], 0), ...under(330, [[0, -16, 34], [0, 40, 14]], 0)], spawn: [4, 100, 180],
+  },
+  galle: {
+    id: 'galle', name: T('Galle', 'ගාල්ල'), size: 230, sky: 'day', sound: 'sea', seed: 141, water: 0, height: (x, z) => { const head = 52 - Math.hypot((x + 14) * 1.05, (z - 14) * .8), main = -z - 38 + 6 * Math.sin(x * .05); return Math.max(shore(head, 4.4) * (head > 0 ? 1.5 : 1), shore(main, 3)) + (noise(x * .08, z * .08) - .5) * .6 + smooth(-70, -112, z) * fbm(x * .02, z * .02) * 14; },
+    flats: [[-14, 8, 36, 4.2, 7]], roads: [[[-12, -112], [-10, -60], [-12, -22], [-12, 34]], [[-12, 6], [16, 8]], [[-10, -56], [46, -58]]], place: [...fort(-14, 6, 60, 56, 'n', 4.2), ['church', -30, 8, 90], ['house', 2, 0, 270], ['house', 2, 16, 270], ['shed', -26, 26, 180], ['cannon', -36, 24, 220], ['cannon', 6, 26, 140], ['well', -10, 12], ['chest', -4, 1, 270], ['barrel', -22, 24], ['crate', -20, 24.6], ['flagpole', -14, -8], ['torch', -8, -17], ['torch', -16, -17], ['jetty', 48, -46, 90, { y: .9 }], ['jetty', 48, -42, 90, { y: .9 }], ['jetty', 48, -38, 90, { y: .9 }], ['hut', 36, -66, 180], ['hut', 24, -70, 170], ['hut_small', 50, -70, 200], ...market(-26, -66, 0), ['oruwa', 58, -48, 30], ['ship_dutch', 84, 10, 200, { y: 0, noCollide: true }], ['ship_dutch', 92, 52, 170, { y: 0, noCollide: true }], ['ship_dutch', -84, 60, 40, { y: 0, noCollide: true }]],
+    scatter: [{ ...coastPalms, n: 90, not: [[-14, 8, 40], [-26, -64, 10]] }, ...jungle(90, [[-14, 8, 42], [0, -64, 18]], 1.6), ...under(170, [[-14, 8, 38]], 1)], spawn: [-10, -92, 0],
+  },
+  negombo: {
+    id: 'negombo', name: T('Negombo', 'මීගමුව'), size: 230, sky: 'dusk', sound: 'sea', seed: 151, water: 0, height: (x, z) => { const w = 36 + 7 * Math.sin(z * .04), mouth = smooth(16, 6, Math.abs(z + 78)) * 8; return shore(w - Math.abs(x + 4), 2.2) - mouth + (noise(x * .07, z * .07) - .5) * .5; }, // spit between sea and lagoon
+    flats: [[-4, -30, 20, 2, 8], [-2, 36, 18, 2, 8]], roads: [[[-4, 108], [0, 60], [0, 30], [-4, -18]]], place: [['torch', 3, 26], ['torch', 3, 40], ['torch', -4, 56], ...row('palisade', 7, i => [-16 + i * 4, -46]), ...row('palisade', 3, i => [-16 + i * 4, -14]), ...row('palisade', 3, i => [0 + i * 4, -14]), ...row('palisade', 8, i => [-18, -44 + i * 4, 90]), ...row('palisade', 8, i => [10, -44 + i * 4, 90]), ['house', -10, -38, 0], ['shed', 4, -38, 0], ['cannon', -14, -20, 330], ['cannon', 6, -20, 20], ['flagpole', -4, -30], ['crate', 4, -34], ['barrel', 5.4, -34.4], ['cinnamon_stack', 2, -37], ['torch', -7, -13], ['torch', -1.6, -13], ...market(8, 32, 270), ['hut', -14, 30, 90], ['hut', -14, 46, 80], ['hut', 14, 52, 250], ['hut_small', 0, 62, 180], ['net_rack', -22, 38, 80], ['fish_rack', -22, 28, 80], ['net_rack', 20, 40, 90], ['oruwa_sail', -34, 40, 30, { y: 0 }], ['oruwa', -29, 26, 60], ['oruwa', 27, 30, 90], ['oruwa', 26, 42, 100], ['dhoni', 48, 10, 10, { y: 0 }], ['ship_dutch', -92, -50, 60, { y: 0, noCollide: true }]],
+    scatter: [{ ...coastPalms, n: 120, not: [[-4, -30, 20], [-2, 36, 15]] }, { a: ['tree_c', 'banana'], n: 50, min: 1.3, not: [[-4, -30, 21], [-2, 38, 18]] }, ...under(120, [[-4, -30, 18], [-2, 36, 12]], 1.2)], spawn: [-2, 92, 180],
+  },
+  fishing_village: {
+    id: 'fishing_village', name: T('Fishing village', 'ධීවර ගම්මානය'), size: 210, sky: 'dusk', sound: 'sea', seed: 161, water: 0, ground: 'sand', height: (x, z) => shore(-z + 30 + 7 * Math.sin(x * .045), 2.4) + smooth(-50, -100, z) * fbm(x * .02, z * .02) * 9 + (noise(x * .06, z * .06) - .5) * .5,
+    flats: [[0, -10, 22, 2.1, 9]], roads: [[[-100, -30], [-40, -22], [0, -10], [44, -20], [100, -34]], [[0, -10], [2, 24]]], place: [...lamps(5, [-3, -21.8], [3, -21.8], .3), ['torch', -10, -2], ['torch', 12, -4], ['hut', -12, -20, 20], ['hut', 10, -22, 340], ['hut', 24, -10, 280], ['hut', -28, -10, 80], ['hut_small', -20, 2, 60], ['hut_small', 20, 4, 300], ['shed', 0, -26, 0], ['table', 0, -26, 0], ['net_rack', -10, 14, 0], ['net_rack', -4, 16, 20], ['fish_rack', 8, 12, 0], ['fish_rack', 12, 15, 10], ['oruwa', -18, 24, 170], ['oruwa', -10, 26, 185], ['oruwa', 14, 25, 160], ['oruwa_sail', 34, 42, 100, { y: 0 }], ...row('jetty', 5, i => [2, 30 + i * 4, 90], { y: .9 }), ['well', 6, -8], ['torch', -4, -6], ['torch', 4, 20], ['pot_large', -14, -14], ['basket_fish', 8, 9], ['dhoni', 8, 48, 180, { y: 0 }], ['ship_dutch', -60, 88, 80, { y: 0, noCollide: true }]],
+    scatter: [{ ...coastPalms, n: 150, not: [[0, -10, 20]] }, { a: ['tree_c', 'banana', 'tree_a'], n: 80, min: 1.6, not: [[0, -10, 26]] }, ...under(130, [[0, -10, 18]], 1.6)], spawn: [-60, -26, 90],
+  },
+};
